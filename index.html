@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Villion — Aplicações e automações para empresas</title>
+<meta name="description" content="A Villion desenvolve aplicações web e automações que tiram o trabalho repetitivo da sua equipe: integrações, WhatsApp, planilhas, painéis e sistemas sob medida.">
+<meta property="og:title" content="Villion — Aplicações e automações para empresas">
+<meta property="og:description" content="Sistemas sob medida e automações que conectam as ferramentas que sua empresa já usa.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#335CFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23335CFF'/%3E%3Cpath d='M28 30l22 40 20-36' fill='none' stroke='%23fff' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='73' cy='27' r='8' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gesso: #F2F4F8;
+    --papel: #FFFFFF;
+    --grafite: #0F1324;
+    --grafite-2: #4A5168;
+    --trilho: #CCD3E2;
+    --violeta: #335CFF;
+    --violeta-escuro: #2246D9;
+    --violeta-claro: #E3E9FF;
+    --azul-claro: #6B8CFF;
+    --ambar: #F2B33D;
+    --verde: #2E8F63;
+
+    --f-display: "Bricolage Grotesque", system-ui, sans-serif;
+    --f-texto: "Instrument Sans", system-ui, sans-serif;
+
+    --s-1: .5rem; --s-2: 1rem; --s-3: 1.5rem; --s-4: 2.5rem; --s-5: 4rem; --s-6: 7rem;
+    --largura: 72rem;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--gesso);
+    color: var(--grafite);
+    font-family: var(--f-texto);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { display: block; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--violeta); outline-offset: 3px; border-radius: 4px; }
+
+  .pular {
+    position: absolute; left: var(--s-2); top: -4rem;
+    background: var(--grafite); color: #fff; padding: .6rem 1rem; border-radius: 8px; z-index: 10;
+  }
+  .pular:focus { top: var(--s-2); }
+
+  .container { width: min(100% - 2.5rem, var(--largura)); margin-inline: auto; }
+
+  h1, h2, h3 { font-family: var(--f-display); margin: 0; letter-spacing: -0.02em; }
+  h1 { font-size: clamp(2.6rem, 6.2vw, 4.75rem); line-height: 1.02; font-weight: 800; }
+  h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; font-weight: 700; }
+  h3 { font-size: 1.375rem; line-height: 1.25; font-weight: 700; }
+  p { margin: 0; max-width: 62ch; }
+
+  /* Botões */
+  .botao {
+    display: inline-flex; align-items: center; gap: .6rem;
+    font: 600 1rem/1 var(--f-texto);
+    padding: .95rem 1.4rem; border-radius: 999px;
+    text-decoration: none; border: 2px solid transparent; cursor: pointer;
+    transition: background-color .15s, color .15s, border-color .15s;
+  }
+  .botao-principal { background: var(--violeta); color: #fff; }
+  .botao-principal:hover { background: var(--violeta-escuro); }
+  .botao-secundario { background: transparent; color: var(--grafite); border-color: var(--grafite); }
+  .botao-secundario:hover { background: var(--grafite); color: #fff; }
+
+  /* Cabeçalho */
+  .topo { padding-block: var(--s-3); }
+  .topo .container { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+  .marca { display: flex; align-items: center; gap: .6rem; text-decoration: none; }
+
+  .marca span { font: 600 1.7rem/1 var(--f-texto); letter-spacing: -0.035em; }
+  .marca-icone {
+    width: 2.4rem; height: 2.4rem; border-radius: .7rem; background: var(--violeta);
+    display: grid; place-items: center;
+    --perna-a: #fff; --perna-b: #fff;
+  }
+  .marca-icone svg { width: 1.6rem; height: 1.6rem; overflow: visible; }
+  .marca-simbolo { width: 2.2rem; height: 2.2rem; overflow: visible; --perna-a: #fff; --perna-b: var(--azul-claro); }
+
+  .menu { display: flex; align-items: center; gap: var(--s-3); }
+  .menu a:not(.botao) { text-decoration: none; font-weight: 500; color: var(--grafite-2); }
+  .menu a:not(.botao):hover { color: var(--grafite); text-decoration: underline; text-underline-offset: 4px; }
+  .menu .botao { padding: .7rem 1.1rem; }
+
+  /* Hero */
+  .hero { padding-block: var(--s-5) var(--s-6); }
+  .hero-texto { display: grid; grid-template-columns: 1.15fr .85fr; gap: var(--s-4); align-items: end; }
+  .hero-texto p { font-size: 1.2rem; color: var(--grafite-2); }
+  .hero-acoes { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-3); }
+
+  /* Fluxo vivo */
+  .fluxo {
+    margin-top: var(--s-5);
+    background: var(--papel);
+    border-radius: 28px;
+    padding: var(--s-4);
+    display: grid; grid-template-columns: 1fr 19rem; gap: var(--s-4);
+    box-shadow: 0 1px 0 var(--trilho), 0 30px 60px -40px rgba(34, 70, 217, .4);
+  }
+  .fluxo-cabeca { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-2); }
+  .fluxo-cabeca h2 { font-size: 1.25rem; letter-spacing: -0.01em; }
+  .fluxo-cabeca p { color: var(--grafite-2); font-size: .975rem; }
+  .cenarios { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .cenarios button {
+    font: 500 .925rem/1 var(--f-texto); color: var(--grafite);
+    background: var(--gesso); border: 1px solid transparent; border-radius: 999px;
+    padding: .6rem .95rem; cursor: pointer;
+  }
+  .cenarios button:hover { border-color: var(--trilho); }
+  .cenarios button[aria-pressed="true"] { background: var(--violeta-claro); color: var(--violeta-escuro); border-color: var(--violeta); }
+
+  .trilho { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-2); align-self: center; }
+  .trilho::before {
+    content: ""; position: absolute; left: 2rem; right: calc((100% - 3rem) / 4 - 2rem); top: 2rem; height: 3px;
+    background: var(--trilho); border-radius: 3px;
+  }
+  .trilho .progresso {
+    position: absolute; left: 2rem; top: 2rem; height: 3px; width: 0;
+    background: var(--violeta); border-radius: 3px;
+    transition: width .7s cubic-bezier(.6, 0, .3, 1);
+  }
+  .etapa { position: relative; display: grid; gap: .75rem; }
+  .no {
+    width: 4rem; height: 4rem; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--papel); border: 3px solid var(--trilho); color: var(--grafite-2);
+    transition: border-color .3s, background-color .3s, color .3s, transform .3s;
+    position: relative; z-index: 1;
+  }
+  .no svg { width: 1.6rem; height: 1.6rem; }
+  .etapa strong { font: 700 1.05rem/1.25 var(--f-display); }
+  .etapa small { display: block; color: var(--grafite-2); font-size: .9rem; line-height: 1.4; }
+  .etapa.ativa .no { border-color: var(--ambar); background: #FFF6E2; color: var(--grafite); transform: scale(1.08); }
+  .etapa.ativa .no::after {
+    content: ""; position: absolute; inset: -9px; border-radius: 50%;
+    border: 2px solid var(--ambar); opacity: 0; animation: pulso 1s ease-out infinite;
+  }
+  .etapa.feita .no { border-color: var(--verde); background: var(--verde); color: #fff; }
+  @keyframes pulso { from { opacity: .8; transform: scale(.85); } to { opacity: 0; transform: scale(1.25); } }
+
+  .registro {
+    background: var(--grafite); color: #E8EAF2; border-radius: 18px;
+    padding: var(--s-3); font-size: .925rem; min-height: 16rem;
+    display: flex; flex-direction: column;
+  }
+  .registro h3 { font: 600 .95rem/1.2 var(--f-texto); color: #A9AEC4; letter-spacing: 0; margin-bottom: var(--s-2); }
+  .registro ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .65rem; }
+  .registro li { display: grid; grid-template-columns: 4.4rem 1fr; gap: .5rem; animation: entra .3s ease-out; }
+  .registro time { color: #8B91AA; font-variant-numeric: tabular-nums; }
+  .registro li.ok span { color: #8FE0B8; }
+  .registro .total { margin-top: auto; padding-top: var(--s-2); border-top: 1px solid #343949; color: #fff; font-weight: 600; opacity: 0; transition: opacity .4s; }
+  .registro .total.visivel { opacity: 1; }
+  @keyframes entra { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  /* Seções */
+  section { scroll-margin-top: var(--s-3); }
+  .secao { padding-block: var(--s-6); }
+  .secao-cabeca { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); align-items: end; margin-bottom: var(--s-5); }
+  .secao-cabeca p { color: var(--grafite-2); font-size: 1.125rem; }
+
+  /* Serviços: linhas com pesos diferentes */
+  .servicos { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--s-3); }
+  .servico { background: var(--papel); border-radius: 22px; padding: var(--s-4); display: grid; gap: var(--s-2); align-content: start; }
+  .servico.largo { grid-column: span 7; }
+  .servico.estreito { grid-column: span 5; }
+  .servico.destaque { background: var(--violeta); color: #fff; }
+  .servico.destaque p, .servico.destaque li { color: #DCE4FF; }
+  .servico p { color: var(--grafite-2); }
+  .servico ul { margin: 0; padding-left: 1.1rem; color: var(--grafite-2); display: grid; gap: .3rem; }
+  .servico .icone { width: 2.75rem; height: 2.75rem; }
+
+  /* Exemplos de automação */
+  .exemplos { background: var(--grafite); color: #fff; }
+  .exemplos .secao-cabeca p { color: #B9BED0; }
+  .antes-depois { display: grid; gap: var(--s-2); }
+  .linha-exemplo {
+    display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--s-3); align-items: center;
+    padding: var(--s-3) 0; border-top: 1px solid #343949;
+  }
+  .linha-exemplo:last-child { border-bottom: 1px solid #343949; }
+  .linha-exemplo .antes { color: #9AA0B6; }
+  .linha-exemplo .depois { color: #fff; font-weight: 500; }
+  .linha-exemplo svg { width: 3rem; color: var(--azul-claro); }
+  .colunas-titulo { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--s-3); color: #8B91AA; font-size: .95rem; padding-bottom: var(--s-1); }
+  .colunas-titulo span:nth-child(2) { width: 3rem; }
+
+  /* Processo */
+  .processo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-3); counter-reset: passo; }
+  .processo li { counter-increment: passo; border-top: 3px solid var(--grafite); padding-top: var(--s-2); display: grid; gap: .6rem; align-content: start; }
+  .processo li::before { content: counter(passo); font: 800 3rem/1 var(--f-display); color: var(--violeta); }
+  .processo p { color: var(--grafite-2); font-size: 1rem; }
+  .processo .prazo { font-weight: 600; color: var(--grafite); font-size: .95rem; }
+
+  /* Tecnologias */
+  .tecnologias { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: var(--s-4); padding: 0; list-style: none; }
+  .tecnologias li { background: var(--papel); border-radius: 999px; padding: .5rem 1rem; font-weight: 500; font-size: .95rem; }
+
+  /* Contato */
+  .contato { padding-bottom: var(--s-6); }
+  .contato-caixa {
+    background: var(--violeta); color: #fff; border-radius: 32px;
+    padding: clamp(2rem, 6vw, 5rem);
+    display: grid; grid-template-columns: 1.2fr .8fr; gap: var(--s-4); align-items: end;
+  }
+  .contato-caixa p { color: #DCE4FF; font-size: 1.15rem; margin-top: var(--s-2); }
+  .contato-acoes { display: grid; gap: var(--s-2); justify-items: start; }
+  .contato-caixa .botao-principal { background: #fff; color: var(--violeta-escuro); }
+  .contato-caixa .botao-principal:hover { background: var(--grafite); color: #fff; }
+  .contato-caixa .botao-secundario { color: #fff; border-color: #fff; }
+  .contato-caixa .botao-secundario:hover { background: #fff; color: var(--violeta-escuro); }
+  .contato-caixa :focus-visible, .rodape :focus-visible, .exemplos :focus-visible { outline-color: #fff; }
+
+  .contato-dados { margin: var(--s-2) 0 0; display: grid; gap: .5rem; }
+  .contato-dados div { display: flex; flex-wrap: wrap; gap: .25rem .6rem; }
+  .contato-dados dt { color: #DCE4FF; }
+  .contato-dados dd { margin: 0; font-weight: 600; }
+  .contato-dados a { color: #fff; text-underline-offset: 3px; }
+
+  /* Rodapé */
+  .rodape { padding-block: var(--s-5); background: var(--grafite); color: #A7AEC6; font-size: .95rem; }
+  .rodape .container { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-3); }
+  .rodape .marca { color: #fff; }
+  .rodape a { color: #fff; }
+  .contato { padding-bottom: var(--s-6); }
+
+  /* Responsivo */
+  @media (max-width: 960px) {
+    .hero-texto, .secao-cabeca, .contato-caixa { grid-template-columns: 1fr; }
+    .fluxo { grid-template-columns: 1fr; padding: var(--s-3); }
+    .servico.largo, .servico.estreito { grid-column: 1 / -1; }
+    .processo { grid-template-columns: 1fr 1fr; row-gap: var(--s-4); }
+  }
+  @media (max-width: 720px) {
+    .menu a:not(.botao) { display: none; }
+    .hero { padding-top: var(--s-4); }
+    .trilho { grid-template-columns: 1fr; gap: var(--s-3); }
+    .trilho::before { left: 2rem; right: auto; top: 2rem; bottom: 2rem; width: 3px; height: auto; }
+    .trilho .progresso { left: 2rem; top: 2rem; width: 3px !important; height: 0; transition: height .7s cubic-bezier(.6, 0, .3, 1); }
+    .etapa { grid-template-columns: 4rem 1fr; align-items: center; gap: var(--s-2); }
+    .linha-exemplo, .colunas-titulo { grid-template-columns: 1fr; gap: .4rem; }
+    .colunas-titulo { display: none; }
+    .linha-exemplo svg { transform: rotate(90deg); width: 1.8rem; }
+    .processo { grid-template-columns: 1fr; }
+    .secao { padding-block: var(--s-5); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="v-marca" viewBox="0 0 100 100">
+      <path d="M20 22 L50 78" fill="none" stroke="var(--perna-a, #fff)" stroke-width="15" stroke-linecap="round"/>
+      <path d="M50 78 L74 34" fill="none" stroke="var(--perna-b, #6B8CFF)" stroke-width="15" stroke-linecap="round"/>
+      <circle cx="82" cy="19" r="11" fill="var(--perna-b, #6B8CFF)"/>
+    </symbol>
+  </defs>
+</svg>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <div class="container">
+    <a class="marca" href="#" aria-label="Villion, página inicial">
+      <span class="marca-icone" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#v-marca"/></svg></span>
+      <span>villion</span>
+    </a>
+    <nav class="menu" aria-label="Navegação principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#exemplos">O que dá pra automatizar</a>
+      <a href="#processo">Como trabalhamos</a>
+      <a class="botao botao-principal" href="#contato">Falar com a Villion</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="hero">
+    <div class="container">
+      <div class="hero-texto">
+        <h1>Sua equipe para de copiar e colar. O sistema faz por ela.</h1>
+        <div>
+          <p>A Villion desenvolve aplicações sob medida e automações que conectam as ferramentas que sua empresa já usa: WhatsApp, planilhas, e-mail, ERP e sistemas de pagamento.</p>
+          <div class="hero-acoes">
+            <a class="botao botao-principal" href="#contato">Pedir um diagnóstico gratuito</a>
+            <a class="botao botao-secundario" href="#servicos">Ver serviços</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="fluxo" aria-labelledby="fluxo-titulo">
+        <div class="fluxo-cabeca">
+          <div>
+            <h2 id="fluxo-titulo">Uma automação, do começo ao fim</h2>
+            <p>Escolha um exemplo e veja cada etapa acontecer sem ninguém tocar no teclado.</p>
+          </div>
+          <div class="cenarios" role="group" aria-label="Exemplos de automação">
+            <button type="button" data-cenario="pedido" aria-pressed="true">Pedido no WhatsApp</button>
+            <button type="button" data-cenario="cobranca" aria-pressed="false">Cobrança mensal</button>
+            <button type="button" data-cenario="agenda" aria-pressed="false">Agendamento</button>
+          </div>
+        </div>
+
+        <div class="trilho" id="trilho" role="list">
+          <span class="progresso" id="progresso" aria-hidden="true"></span>
+        </div>
+
+        <div class="registro" aria-live="polite">
+          <h3>Registro da execução</h3>
+          <ol id="registro"></ol>
+          <div class="total" id="total"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="servicos" aria-labelledby="servicos-titulo">
+    <div class="container">
+      <div class="secao-cabeca">
+        <h2 id="servicos-titulo">O que a Villion constrói</h2>
+        <p>Do sistema completo à integração que falta entre duas ferramentas. Começamos pelo problema que mais custa horas para sua equipe.</p>
+      </div>
+
+      <div class="servicos">
+        <article class="servico largo destaque">
+          <svg class="icone" viewBox="0 0 44 44" fill="none" aria-hidden="true"><circle cx="9" cy="22" r="5" stroke="#fff" stroke-width="2.5"/><circle cx="35" cy="10" r="5" stroke="#fff" stroke-width="2.5"/><circle cx="35" cy="34" r="5" fill="#fff"/><path d="M14 22h6c4 0 5-12 10-12M20 22c4 0 5 12 10 12" stroke="#fff" stroke-width="2.5"/></svg>
+          <h3>Automação de processos</h3>
+          <p>Fluxos que rodam sozinhos e avisam quando algo precisa de atenção humana.</p>
+          <ul>
+            <li>Atendimento e envio de mensagens pelo WhatsApp Business</li>
+            <li>Planilhas que se atualizam a partir de formulários, e-mails e pedidos</li>
+            <li>Relatórios enviados automaticamente toda semana</li>
+            <li>Fluxos em n8n hospedados e monitorados</li>
+          </ul>
+        </article>
+
+        <article class="servico estreito">
+          <svg class="icone" viewBox="0 0 44 44" fill="none" aria-hidden="true"><rect x="4" y="7" width="36" height="26" rx="5" stroke="#0F1324" stroke-width="2.5"/><path d="M15 39h14" stroke="#0F1324" stroke-width="2.5" stroke-linecap="round"/><path d="M11 25l6-7 5 4 8-9" stroke="#335CFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Aplicações web sob medida</h3>
+          <p>Sistemas internos, portais de clientes e painéis com o fluxo exato da sua operação, em vez de adaptar a empresa a um software pronto.</p>
+        </article>
+
+        <article class="servico estreito">
+          <svg class="icone" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M8 15h20M8 29h28" stroke="#0F1324" stroke-width="2.5" stroke-linecap="round"/><circle cx="33" cy="15" r="5" stroke="#335CFF" stroke-width="2.5"/><circle cx="12" cy="29" r="5" fill="#6B8CFF"/></svg>
+          <h3>Integrações e APIs</h3>
+          <p>Fazemos seu ERP, loja virtual, gateway de pagamento e CRM trocarem dados sem exportar e importar arquivo.</p>
+        </article>
+
+        <article class="servico largo">
+          <svg class="icone" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M7 37V20M17 37V10M27 37V24M37 37V14" stroke="#0F1324" stroke-width="3" stroke-linecap="round"/><circle cx="37" cy="9" r="3.5" fill="#335CFF"/></svg>
+          <h3>Painéis e dados</h3>
+          <p>Juntamos números que hoje estão espalhados em planilhas e sistemas diferentes em um painel que mostra vendas, estoque e prazos em tempo real, com acesso por perfil.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao exemplos" id="exemplos" aria-labelledby="exemplos-titulo">
+    <div class="container">
+      <div class="secao-cabeca">
+        <h2 id="exemplos-titulo">O que dá pra automatizar</h2>
+        <p>Se uma tarefa se repete toda semana e segue sempre as mesmas regras, ela provavelmente pode rodar sozinha.</p>
+      </div>
+      <div class="colunas-titulo" aria-hidden="true"><span>Hoje</span><span></span><span>Com a Villion</span></div>
+      <div class="antes-depois">
+        <div class="linha-exemplo">
+          <p class="antes">Alguém lê cada pedido no WhatsApp e digita na planilha.</p>
+          <svg viewBox="0 0 48 16" fill="none" aria-hidden="true"><path d="M2 8h40M36 2l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p class="depois">O pedido entra direto no sistema e o cliente recebe a confirmação.</p>
+        </div>
+        <div class="linha-exemplo">
+          <p class="antes">O financeiro confere boleto por boleto para descobrir quem está atrasado.</p>
+          <svg viewBox="0 0 48 16" fill="none" aria-hidden="true"><path d="M2 8h40M36 2l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p class="depois">Lembretes saem antes do vencimento e a lista de inadimplentes fica pronta.</p>
+        </div>
+        <div class="linha-exemplo">
+          <p class="antes">O relatório de vendas é montado à mão toda segunda-feira.</p>
+          <svg viewBox="0 0 48 16" fill="none" aria-hidden="true"><path d="M2 8h40M36 2l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p class="depois">O relatório chega no e-mail da diretoria às 8h, já com os gráficos.</p>
+        </div>
+        <div class="linha-exemplo">
+          <p class="antes">A agenda é combinada por mensagem, com remarcações e esquecimentos.</p>
+          <svg viewBox="0 0 48 16" fill="none" aria-hidden="true"><path d="M2 8h40M36 2l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p class="depois">O cliente escolhe o horário, recebe lembrete e confirma com um toque.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="processo" aria-labelledby="processo-titulo">
+    <div class="container">
+      <div class="secao-cabeca">
+        <h2 id="processo-titulo">Como trabalhamos</h2>
+        <p>Entregas curtas, para você ver o sistema funcionando cedo e ajustar antes de investir no projeto todo.</p>
+      </div>
+      <ol class="processo">
+        <li>
+          <h3>Diagnóstico</h3>
+          <p>Mapeamos as tarefas repetidas da sua operação e estimamos quantas horas cada uma consome.</p>
+          <span class="prazo">Gratuito, cerca de 1 semana</span>
+        </li>
+        <li>
+          <h3>Protótipo</h3>
+          <p>Você testa uma primeira versão com dados reais e diz o que precisa mudar.</p>
+          <span class="prazo">1 a 2 semanas</span>
+        </li>
+        <li>
+          <h3>Construção</h3>
+          <p>Desenvolvemos, integramos e treinamos sua equipe, com entregas a cada quinze dias.</p>
+          <span class="prazo">Conforme o escopo</span>
+        </li>
+        <li>
+          <h3>Acompanhamento</h3>
+          <p>Monitoramos as automações, corrigimos falhas e evoluímos o sistema junto com a empresa.</p>
+          <span class="prazo">Plano mensal</span>
+        </li>
+      </ol>
+
+      <ul class="tecnologias" aria-label="Tecnologias que usamos">
+        <li>React</li><li>TypeScript</li><li>Node.js</li><li>NestJS</li><li>Python</li><li>Django</li>
+        <li>PostgreSQL</li><li>n8n</li><li>WhatsApp Business API</li><li>Docker</li><li>AWS</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contato" id="contato" aria-labelledby="contato-titulo">
+    <div class="container">
+      <div class="contato-caixa">
+        <div>
+          <h2 id="contato-titulo">Conte qual tarefa está tomando o tempo da sua equipe.</h2>
+          <p>Respondemos em até um dia útil com uma ideia de solução e o próximo passo.</p>
+        </div>
+        <div class="contato-acoes">
+          <a class="botao botao-principal" href="https://wa.me/551298148136?text=Ol%C3%A1%2C%20quero%20falar%20sobre%20um%20projeto%20com%20a%20Villion" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+          <dl class="contato-dados">
+            <div><dt>WhatsApp</dt><dd><a href="https://wa.me/551298148136" target="_blank" rel="noopener">+55 (12) 9814-8136</a></dd></div>
+            <div><dt>E-mail</dt><dd><a href="mailto:villiomoficial@gmail.com">villiomoficial@gmail.com</a></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="container">
+    <a class="marca marca-escura" href="#" aria-label="Villion, voltar ao topo"><svg class="marca-simbolo" viewBox="0 0 100 100" aria-hidden="true"><use href="#v-marca"/></svg><span>villion</span></a>
+    <span>© <span id="ano">2026</span> Villion. Aplicações e automações para empresas.</span>
+    <a href="#">Voltar ao topo</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const icones = {
+    msg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
+    tabela: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>',
+    dinheiro: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>',
+    sino: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',
+    calendario: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+    email: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+    lista: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>'
+  };
+
+  const cenarios = {
+    pedido: {
+      total: 'Pedido processado em 4 segundos. Antes, 6 minutos de digitação.',
+      etapas: [
+        { icone: 'msg', titulo: 'Mensagem chega', texto: 'Cliente pede 3 caixas pelo WhatsApp', log: 'Pedido #1043 recebido de (12) 9••••-4410' },
+        { icone: 'tabela', titulo: 'Planilha atualizada', texto: 'Itens e endereço lançados', log: 'Linha adicionada na planilha de pedidos' },
+        { icone: 'dinheiro', titulo: 'Cobrança gerada', texto: 'Link de Pix criado', log: 'Pix de R$ 186,90 gerado' },
+        { icone: 'sino', titulo: 'Cliente avisado', texto: 'Confirmação com prazo de entrega', log: 'Confirmação enviada ao cliente' }
+      ]
+    },
+    cobranca: {
+      total: '214 clientes conferidos em 9 segundos. Antes, uma tarde inteira.',
+      etapas: [
+        { icone: 'calendario', titulo: 'Dia do ciclo', texto: 'Todo dia 25, às 9h', log: 'Rotina de cobrança iniciada' },
+        { icone: 'lista', titulo: 'Contas conferidas', texto: 'Pagamentos cruzados com o banco', log: '214 contas verificadas, 12 em aberto' },
+        { icone: 'msg', titulo: 'Lembretes enviados', texto: 'Mensagem com 2ª via do boleto', log: '12 lembretes enviados por WhatsApp' },
+        { icone: 'email', titulo: 'Resumo ao financeiro', texto: 'Relatório no e-mail da equipe', log: 'Resumo enviado para financeiro@' }
+      ]
+    },
+    agenda: {
+      total: 'Horário marcado sem nenhuma troca de mensagem com a recepção.',
+      etapas: [
+        { icone: 'calendario', titulo: 'Cliente escolhe', texto: 'Horário livre na página de agenda', log: 'Quinta, 14h30 reservada' },
+        { icone: 'tabela', titulo: 'Agenda bloqueada', texto: 'Evento criado na agenda da equipe', log: 'Evento criado para a equipe técnica' },
+        { icone: 'msg', titulo: 'Lembrete na véspera', texto: 'Confirmação com um toque', log: 'Lembrete agendado para quarta, 18h' },
+        { icone: 'sino', titulo: 'Equipe avisada', texto: 'Ficha do cliente já preenchida', log: 'Ficha do cliente enviada à equipe' }
+      ]
+    }
+  };
+
+  const trilho = document.getElementById('trilho');
+  const progresso = document.getElementById('progresso');
+  const registro = document.getElementById('registro');
+  const total = document.getElementById('total');
+  const botoes = document.querySelectorAll('.cenarios button');
+  const reduzir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const vertical = () => window.matchMedia('(max-width: 720px)').matches;
+  let timers = [];
+
+  function relogio(segundosExtras) {
+    const d = new Date(Date.now() + segundosExtras * 1000);
+    return d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }).slice(0, 8);
+  }
+
+  function ajustarProgresso(indice, qtd) {
+    const nos = trilho.querySelectorAll('.etapa');
+    if (!nos.length) return;
+    const primeiro = nos[0].querySelector('.no').getBoundingClientRect();
+    const alvo = nos[Math.max(0, indice)].querySelector('.no').getBoundingClientRect();
+    if (vertical()) {
+      progresso.style.height = indice < 0 ? '0' : (alvo.top - primeiro.top) + 'px';
+      progresso.style.width = '';
+    } else {
+      progresso.style.width = indice < 0 ? '0' : (alvo.left - primeiro.left) + 'px';
+      progresso.style.height = '';
+    }
+  }
+
+  function rodar(nome) {
+    timers.forEach(clearTimeout); timers = [];
+    const c = cenarios[nome];
+    botoes.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cenario === nome)));
+
+    trilho.querySelectorAll('.etapa').forEach(e => e.remove());
+    c.etapas.forEach(e => {
+      const li = document.createElement('div');
+      li.className = 'etapa';
+      li.setAttribute('role', 'listitem');
+      li.innerHTML = '<span class="no">' + icones[e.icone] + '</span><div><strong>' + e.titulo + '</strong><small>' + e.texto + '</small></div>';
+      trilho.appendChild(li);
+    });
+    registro.innerHTML = '';
+    total.textContent = c.total;
+    total.classList.remove('visivel');
+    ajustarProgresso(-1);
+
+    const etapas = trilho.querySelectorAll('.etapa');
+    const passo = reduzir ? 0 : 1100;
+
+    c.etapas.forEach((e, i) => {
+      timers.push(setTimeout(() => {
+        if (i > 0) etapas[i - 1].classList.replace('ativa', 'feita');
+        etapas[i].classList.add('ativa');
+        ajustarProgresso(i);
+        const item = document.createElement('li');
+        item.className = 'ok';
+        item.innerHTML = '<time>' + relogio(i) + '</time><span>' + e.log + '</span>';
+        registro.appendChild(item);
+      }, i * passo + (reduzir ? 0 : 400)));
+    });
+    timers.push(setTimeout(() => {
+      etapas[etapas.length - 1].classList.replace('ativa', 'feita');
+      total.classList.add('visivel');
+    }, c.etapas.length * passo + (reduzir ? 0 : 400)));
+  }
+
+  botoes.forEach(b => b.addEventListener('click', () => rodar(b.dataset.cenario)));
+  window.addEventListener('resize', () => {
+    const feitas = trilho.querySelectorAll('.etapa.feita, .etapa.ativa').length;
+    ajustarProgresso(feitas - 1);
+  });
+
+  document.getElementById('ano').textContent = new Date().getFullYear();
+  rodar('pedido');
+})();
+</script>
+</body>
+</html>
